@@ -36,17 +36,20 @@ To Render Dyno Card graph (Surface Card & Pump Card) we require below Data:
 
 **Card ID:** Unique for each Card Information. To Render the graph Data MUST order by Card ID
 
-**Position: ** Polished rod position as the pumping unit moves through stroke cycle
+**Position:** Polished rod position as the pumping unit moves through stroke cycle
 
-** Load:** The measured the load on the top rod (Polished Rod) for a Position  
+**Load:** The measured the load on the top rod (Polished Rod) for a Position  
 
 
 ## Query to populate the Data:
 
 `SELECT	dynoCard.PU_ID as Pump_ID,
-  eventDetails.ED_ID as Event_ID,
-  cardDetail.CH_ID as CardHeader_ID,
-  cardHeader.CH_CARD_TYPE as Card_Type,
+
+eventDetails.ED_ID as Event_ID,
+
+cardDetail.CH_ID as CardHeader_ID,
+
+cardHeader.CH_CARD_TYPE as Card_Type,
   cardHeader.CH_EPOC_DATE as EPOC_DATE,
   cardDetail.CD_ID as Card_ID,
   cardDetail.CD_POSITION as Postion, 
