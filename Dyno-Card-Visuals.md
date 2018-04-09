@@ -56,3 +56,8 @@ Here is the SQL query to populate the data set
 			`JOIN ACTIVE.EVENT_DETAIL eventDetails`
 				`ON dynoCard.DC_ID = eventDetails.DC_ID`
 `ORDER BY Card_ID`
+
+## Data Set Mapping with Dyno Card Visuals:
+Select the Dyno card Custom Visuals and map the imported data accordingly
+
+![data mapping](https://user-images.githubusercontent.com/25495180/38517095-db5b41a6-3c06-11e8-99df-66e17052f37a.jpg)
