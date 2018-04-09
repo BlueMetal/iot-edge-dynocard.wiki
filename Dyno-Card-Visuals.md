@@ -22,29 +22,35 @@ Dyno Card Custom visuals contains the packages that includes code for rendering 
 
 ## Create Data Set
 To Render Dyno Card graph (Surface Card & Pump Card) we require below Data:
-Pump ID: Pump ID represents unique Pump
+
+**Pump ID:** Pump ID represents unique Pump
+
 **Event ID:** When an anomaly is detected, an event and details are pulled._Event ID_ uniquely identify an event.
+
 **Card Header ID**: Card Header Includes summary information for a Surface Card or a Pump Card. _Card Header ID_ uniquely identify unique card summary information.
 **Card Type:** Card Type indicates whether the information is for Surface Card or for Pump Card. 
-       * S = Surface Card
-       * P = Pump Card
+* S = Surface Card
+* P = Pump Card
 
 **EPOC Date:** Time of the anomaly which is stored in Unix timestamp format (Also known as Unix epoch time which is the the number of seconds that have elapsed since January 1, 1970) in Card Header Table.
 
 **Card ID:** Unique for each Card Information. To Render the graph Data MUST order by Card ID
+
 **Position: ** Polished rod position as the pumping unit moves through stroke cycle
+
 ** Load:** The measured the load on the top rod (Polished Rod) for a Position  
+
 
 ## Query to populate the Data:
 
-`SELECT	dynoCard.PU_ID as Pump_ID,`
-		`eventDetails.ED_ID as Event_ID,`
-		`cardDetail.CH_ID as CardHeader_ID,`
-		`cardHeader.CH_CARD_TYPE as Card_Type,`
-		`cardHeader.CH_EPOC_DATE as EPOC_DATE,`
-		`cardDetail.CD_ID as Card_ID,`
-		`cardDetail.CD_POSITION as Postion, `
-		`cardDetail.CD_LOAD as Load `
+`SELECT	dynoCard.PU_ID as Pump_ID,
+  eventDetails.ED_ID as Event_ID,
+  cardDetail.CH_ID as CardHeader_ID,
+  cardHeader.CH_CARD_TYPE as Card_Type,
+  cardHeader.CH_EPOC_DATE as EPOC_DATE,
+  cardDetail.CD_ID as Card_ID,
+  cardDetail.CD_POSITION as Postion, 
+  cardDetail.CD_LOAD as Load `
 			`FROM  ACTIVE.CARD_DETAIL cardDetail`
 			`JOIN [ACTIVE].[CARD_HEADER] cardHeader`
 				`ON cardHeader.CH_ID = cardDetail.CH_ID`
