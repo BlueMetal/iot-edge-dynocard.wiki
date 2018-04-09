@@ -23,6 +23,8 @@ Dyno Card Custom visuals contains the packages that includes code for rendering 
 ## Create Data Set
 To Render Dyno Card graph (Surface Card & Pump Card) we require below Data:
 
+![dataset01](https://user-images.githubusercontent.com/25495180/38516315-dbc4c72c-3c04-11e8-956f-ffab052dd2a0.jpg)
+
 **Pump ID:** Pump ID represents unique Pump
 
 **Event ID:** When an anomaly is detected, an event and details are pulled._Event ID_ uniquely identify an event.
@@ -42,18 +44,17 @@ To Render Dyno Card graph (Surface Card & Pump Card) we require below Data:
 
 
 ## Query to populate the Data:
+Here is the SQL query to populate the data set
+![query](https://user-images.githubusercontent.com/25495180/38516371-fc92e7fe-3c04-11e8-820b-98d671a8f11e.jpg)
 
-`SELECT	dynoCard.PU_ID as Pump_ID,
-
-eventDetails.ED_ID as Event_ID,
-
-cardDetail.CH_ID as CardHeader_ID,
-
-cardHeader.CH_CARD_TYPE as Card_Type,
-  cardHeader.CH_EPOC_DATE as EPOC_DATE,
-  cardDetail.CD_ID as Card_ID,
-  cardDetail.CD_POSITION as Postion, 
-  cardDetail.CD_LOAD as Load `
+`SELECT	dynoCard.PU_ID as Pump_ID,`
+		`eventDetails.ED_ID as Event_ID,`
+		`cardDetail.CH_ID as CardHeader_ID,`
+		`cardHeader.CH_CARD_TYPE as Card_Type,`
+		`cardHeader.CH_EPOC_DATE as EPOC_DATE,`
+		`cardDetail.CD_ID as Card_ID,`
+		`cardDetail.CD_POSITION as Postion, `
+		`cardDetail.CD_LOAD as Load `
 			`FROM  ACTIVE.CARD_DETAIL cardDetail`
 			`JOIN [ACTIVE].[CARD_HEADER] cardHeader`
 				`ON cardHeader.CH_ID = cardDetail.CH_ID`
@@ -62,3 +63,4 @@ cardHeader.CH_CARD_TYPE as Card_Type,
 			`JOIN ACTIVE.EVENT_DETAIL eventDetails`
 				`ON dynoCard.DC_ID = eventDetails.DC_ID`
 `ORDER BY Card_ID`
+
