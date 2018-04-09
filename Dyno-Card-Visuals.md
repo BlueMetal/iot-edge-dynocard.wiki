@@ -1,7 +1,7 @@
 ## Dyno Card Custom visuals
 Dyno Card Custom visuals contains the packages that includes code for rendering Surface Card & Pump Card based on Provided data
 
-![dynocard graph](https://user-images.githubusercontent.com/25495180/38477703-1b08f6ac-3b82-11e8-8277-7038b5c187bc.jpg)
+![dynocardgraph2](https://user-images.githubusercontent.com/25495180/38477924-91c95010-3b83-11e8-865f-2bcb4aa0ff0c.jpg)
 
 
 ## Import Dyno Card custom visuals
