@@ -72,6 +72,9 @@ This portion will describe the Azure Portion of the solution
 ### Azure IoT Hub
 Azure IoT Hub is used as a Azure edge module registry and as an event aggregation point.  A IoT Hub route is created to copy messages to a Azure Service Bus Queue which can be picked up for transactional processing.
 
+### Azure Container Registry
+The Azure Container Registry stores the IoT Edge modules including the Microsoft Modbus and SQL Server as well as the custom developed Dyno Card Alert and Azure ML modules.
+
 ### Azure Stream Analytics
 Azure Stream Analytics reads Dyno Card events from IoT Hub and send them to Azure Data Lake for long term storage.
 
