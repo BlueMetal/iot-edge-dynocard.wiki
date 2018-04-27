@@ -36,26 +36,29 @@ This github repo demostrates how to utilize:
 **Please note**: There is only one custom IoT Edge module used to store, alert and respond to DynoCard anomalies.  Ideally, each would be its own module that could be deployed independently.  However, a base .NET container will be around 225 MB.  The code adds little to the size of the container.  We decided to combine the code into a single container to minimize container size which will minimize the impact to the local device and network bandwidth.
 [Iot Edge Dyno Card Alert Module](https://github.com/BlueMetal/iot-edge-dynocard/tree/master/code/containers/DynoCardAlert)
 
-## Simulators
+## Azure IoT Edge
+### Simulators
 This demo currently supports 1 simulator, Modbus Simulator.
 
-### Modbus Simulator
+#### Modbus Simulator
 The Modbus establishes a Modbus TCP/IP connection with the [IoT Edge's Modbus Module](https://github.com/Azure/iot-edge-modbus) and sends Dyno Card DataPoints to it.
 
 The Modbus simulator is implemented as an Azure VM.  The Azure VM contains Modbus simulator software and a [.vbs script](https://github.com/BlueMetal/iot-edge-dynocard/blob/master/infrastructure/DynoCard.vbs) that is used to set DynoCard surface and pump card data points.
 
-## IoT Edge Modbus Module
+### IoT Edge Modbus Module
 The IoT Edge Modbus module will detect that data points have been written to specific registers, capture that message and send it to the IoT Edge runtime route.
 
-## DynoCard Data Storage
+### DynoCard Data Storage
 The Dyno Card Alert module will save all Dyno Card data points to a local SQL Express database also running as an IoT Edge module.  The allows historical Dyno Card data points to be pulled and sent to IoT Hub.
 
 The module will then reshape the message into a format that the Azure ML module can receive and sent it to the Azure ML module using IoT Edge routing.
 
-## Azure ML Module
+### Azure ML Module
 The Azure ML module will receive the message, randomly determine whether an anomaly was detected and send an anomaly detected message if one is detected to the IoT Edge runtime.
 
 It's designed to support a DynoCard anomaly detection module, but one is not provided as part of this demo.  We expect that Oil & Gas companies will have their own module that they would want to plug into this architecture.
 
-## Dyno Card Alerting and Modbus Communication
+### Dyno Card Alerting and Modbus Communication
 The last step of the process is to detect the anomaly and send messages both to IoT Hub and to the Modbus module.  The Dyno Card Alert module subscribes to the Azure ML module anomaly message, retrieves the Dyno Card data points both for the card that caused the anomaly and historical data points and sends those cards to IoT Hub.  In addition, it will send a message to the IoT Edge Modbus module to set a register which will stop the pump.
+
+## Azure
