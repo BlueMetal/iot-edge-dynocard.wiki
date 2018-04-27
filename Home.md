@@ -37,6 +37,8 @@ This github repo demostrates how to utilize:
 [Iot Edge Dyno Card Alert Module](https://github.com/BlueMetal/iot-edge-dynocard/tree/master/code/containers/DynoCardAlert)
 
 ## Azure IoT Edge
+This section will describe the Azure IoT Edge portion of the solution architecture.
+
 ### Simulators
 This demo currently supports 1 simulator, Modbus Simulator.
 
@@ -62,3 +64,21 @@ It's designed to support a DynoCard anomaly detection module, but one is not pro
 The last step of the process is to detect the anomaly and send messages both to IoT Hub and to the Modbus module.  The Dyno Card Alert module subscribes to the Azure ML module anomaly message, retrieves the Dyno Card data points both for the card that caused the anomaly and historical data points and sends those cards to IoT Hub.  In addition, it will send a message to the IoT Edge Modbus module to set a register which will stop the pump.
 
 ## Azure
+This portion will describe the Azure Portion of the solution
+
+### Azure IoT Hub
+Azure IoT Hub is used as a Azure edge module registry and as an event aggregation point.  A IoT Hub route is created to copy messages to a Azure Service Bus Queue which can be picked up for transactional processing.
+
+### Azure Stream Analytics
+Azure Stream Analytics reads Dyno Card events from IoT Hub and send them to Azure Data Lake for long term storage.
+
+### Azure Data Lake
+Azure Data Lake is used to store Dyno Card events over a long period of time.
+
+### Azure Logic App / Azure Web App / Azure SQL
+The Azure Logic app will retrieve messages from the Azure Service Bus Queue and call a Web API to save the Dyno Card data to a database.
+
+The database will store the Dyno Card data.
+
+### Power BI
+Power BI is used to visualize the Dyno Card data stored within the database.
