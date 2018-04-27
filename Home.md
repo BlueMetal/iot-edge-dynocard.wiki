@@ -33,3 +33,12 @@ This github repo demostrates how to utilize:
 
 ![IoT Edge DynoCard Architecture](https://github.com/BlueMetal/iot-edge-dynocard/blob/master/images/iot-edge-dynocard-arch.JPG)
 
+## Simulators
+This demo currently supports 1 simulator, Modbus Simulator.
+
+### Modbus Simulator
+The Modbus establishes a Modbus TCP/IP connection with the IoT Edge's Modbus Modules (https://github.com/Azure/iot-edge-modbus) and sends Dyno Card DataPoints to it.
+
+The Modbus simulator is implemented as an Azure VM.  The Azure VM contains Modbus simulator software and a .vbs script (https://github.com/BlueMetal/iot-edge-dynocard/blob/master/infrastructure/DynoCard.vbs) that is used to set DynoCard surface and pump card data points.
+
+
