@@ -82,9 +82,9 @@ Azure Stream Analytics reads Dyno Card events from IoT Hub and send them to Azur
 Azure Data Lake is used to store Dyno Card events over a long period of time.
 
 ### Azure Logic App / Azure Web App / Azure SQL
-The Azure Logic app will retrieve messages from the Azure Service Bus Queue and call a Web API to save the Dyno Card data to a database.
+The Azure Logic app will retrieve messages from the Azure Service Bus Queue (not pictured in arch document) and calls a Web API to save the Dyno Card data to a database.
 
-The database will store the Dyno Card data.
+The database will store the Dyno Card data and make it available to Power BI.
 
 ### Power BI
 Power BI is used to visualize the Dyno Card data stored within the database.
