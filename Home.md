@@ -47,6 +47,9 @@ The Modbus establishes a Modbus TCP/IP connection with the [IoT Edge's Modbus Mo
 
 The Modbus simulator is implemented as an Azure VM.  The Azure VM contains Modbus simulator software and a [.vbs script](https://github.com/BlueMetal/iot-edge-dynocard/blob/master/infrastructure/DynoCard.vbs) that is used to set DynoCard surface and pump card data points.
 
+The Modbus Simulator Provisioning wiki page has more information about the tools used and provisioning process.
+https://github.com/BlueMetal/iot-edge-dynocard/wiki/6.-Modbus-Simulator-Provisioning
+
 ### IoT Edge Modbus Module
 The IoT Edge Modbus module will detect that data points have been written to specific registers, capture that message and send it to the IoT Edge runtime route.
 
